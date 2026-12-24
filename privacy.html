@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Surya Ghar Batch</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #f8fafc; }
+    h2 { margin: 26px 0 8px; font-size: 16px; color: #f8fafc; }
+    p, li { font-size: 14px; color: var(--text); }
+    .meta { font-size: 12.5px; color: var(--muted); margin-bottom: 22px; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    code {
+      background: #1f2937;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Privacy Policy — Surya Ghar Batch</h1>
+    <p class="meta">Effective date: December 25, 2026 · Version 3.3.0</p>
+
+    <p>
+      <strong>Surya Ghar Batch</strong> is a single-purpose Chrome extension that helps authorized
+      operators read BC consumer consent links from their open APEPDCL dashboard tab and assist
+      uploading eligible PDF consent forms on the PM Surya Ghar partner portal.
+    </p>
+
+    <h2>1. Consumer Data &amp; PDF Files</h2>
+    <ul>
+      <li>Consumer records and consent PDF files are read and transferred <strong>directly inside your browser</strong> between your authenticated <code>apeasternpower.com</code> and <code>partner.pmsuryaghar.gov.in</code> tabs.</li>
+      <li>No consumer names, service numbers, phone numbers, or consent PDF files are ever sent to, stored on, or processed by developer servers or third-party servers.</li>
+    </ul>
+
+    <h2>2. Local Browser Storage</h2>
+    <ul>
+      <li><code>chrome.storage.local</code> stores only local workflow checkpoints (completed service numbers, issue logs, operator display name preference, and a random device ID such as <code>PC-A1B2C3D4</code>) so interrupted batches can resume.</li>
+      <li><code>chrome.storage.session</code> temporarily holds the synced EPCCB row list and session unlock token, and clears automatically when Chrome closes.</li>
+      <li>CSV reports generated via the <em>Issues CSV</em> or <em>Full CSV</em> buttons are saved locally on your computer using Chrome's downloads API.</li>
+    </ul>
+
+    <h2>3. Access Approval Service</h2>
+    <p>
+      To prevent unauthorized use, opening the extension requests approval from the administrator
+      through a dedicated Cloudflare Worker (<code>surya-ghar-auth.hastinyre.workers.dev</code>)
+      and Telegram bot notification. When you click <em>Request Access</em>, only the following
+      metadata is transmitted for approval and short-lived rate limiting:
+    </p>
+    <ul>
+      <li>The display name you enter on the unlock screen</li>
+      <li>A randomly generated device ID (not a hardware identifier)</li>
+      <li>The visible portal label/project identifier shown on screen (if present)</li>
+      <li>Approximate city/country (from Cloudflare request headers) and request timestamp</li>
+    </ul>
+    <p>
+      Pending request records expire automatically within 10 minutes; revocation entries expire
+      automatically within 48 hours. No tracking cookies, analytics, ads, or browsing history are collected.
+    </p>
+
+    <h2>4. Data Sharing &amp; Retention</h2>
+    <p>
+      We do not sell, rent, or transfer user data to third parties, advertising networks, or data
+      brokers. Local storage data can be cleared anytime via <em>Reset progress</em> in the extension
+      or by uninstalling the extension.
+    </p>
+
+    <hr>
+    <p class="meta">
+      Questions or requests? Contact: <a href="mailto:rho.noctivard@gmail.com">rho.noctivard@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>
