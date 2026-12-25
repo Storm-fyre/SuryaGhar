@@ -360,6 +360,13 @@
       border-radius: 999px;
     }
 
+    .hint-line {
+      text-align: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
     /* Guardrail Alert */
     .guard {
       background: var(--amber-bg);
@@ -593,25 +600,7 @@
           <span data-i18n="s1Btn">Download SuryaGharBatch.zip</span>
         </a>
 
-        <ol class="olist">
-          <li>
-            <span class="li-num">1</span>
-            <span class="li-text" data-i18n="s1L1">Click the big green button above.</span>
-          </li>
-          <li>
-            <span class="li-num">2</span>
-            <span class="li-text" data-i18n="s1L2">Look at the <strong>top-right corner</strong> of Chrome (<strong>↓</strong> icon) and wait 2 seconds for the download to finish.</span>
-          </li>
-        </ol>
-
-        <div class="mockup">
-          <div class="mock-label" data-i18n="s1MockLbl">Where it saves automatically</div>
-          <div class="mock-row">
-            <span class="mock-chip hl-green">↓ Downloads</span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip">📦 SuryaGharBatch.zip</span>
-          </div>
-        </div>
+        <p class="hint-line" data-i18n="s1Hint">Saves to your <strong>Downloads</strong> folder (takes ~2 seconds).</p>
 
         <div class="nav-row">
           <button class="btn-next" data-goto="2" type="button" data-i18n="s1Next">Downloaded! Go to Step 2 →</button>
@@ -626,7 +615,7 @@
         <ol class="olist">
           <li>
             <span class="li-num">1</span>
-            <span class="li-text" data-i18n="s2L1">Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in Chrome → click <span class="ui-pill">Show in folder</span> (this opens your <strong>Downloads</strong> folder).</span>
+            <span class="li-text" data-i18n="s2L1">Go to your <strong>Downloads</strong> folder.</span>
           </li>
           <li>
             <span class="li-num">2</span>
@@ -634,36 +623,25 @@
           </li>
           <li>
             <span class="li-num">3</span>
-            <span class="li-text" data-i18n="s2L3">Click <span class="ui-pill blue">Extract</span> in the popup window. A yellow <span class="ui-pill amber">📁 SuryaGharBatch</span> folder will appear.</span>
+            <span class="li-text" data-i18n="s2L3">Click <span class="ui-pill blue">Extract</span> — a yellow <span class="ui-pill amber">📁 SuryaGharBatch</span> folder will appear.</span>
           </li>
         </ol>
 
         <div class="guard">
           <span>⚠️</span>
-          <span data-i18n="s2Warn">Do NOT double-click the .zip file — you must <strong>Right-click → Extract All...</strong></span>
-        </div>
-
-        <div class="mockup">
-          <div class="mock-label" data-i18n="s2MockLbl">What to click in Downloads</div>
-          <div class="mock-row">
-            <span class="mock-chip">Right-click .zip</span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-blue">Extract All...</span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-amber">📁 SuryaGharBatch</span>
-          </div>
+          <span data-i18n="s2Warn">Don't double-click the .zip file — <strong>Right-click only</strong>.</span>
         </div>
 
         <div class="nav-row">
           <button class="btn-secondary" data-goto="1" type="button" data-i18n="back">← Back</button>
-          <button class="btn-next" data-goto="3" type="button" data-i18n="s2Next">I extracted the folder → Step 3</button>
+          <button class="btn-next" data-goto="3" type="button" data-i18n="s2Next">Done → Step 3</button>
         </div>
       </section>
 
       <!-- STEP 3: CHROME EXTENSIONS + DEVELOPER MODE -->
       <section class="panel" id="panel-3">
         <span class="step-kicker" data-i18n="s3Kicker">Step 3 of 4</span>
-        <h1 class="step-heading" data-i18n="s3Title">Open Chrome Extensions &amp; turn Developer Mode ON</h1>
+        <h1 class="step-heading" data-i18n="s3Title">Turn Developer Mode ON in Chrome</h1>
 
         <div class="copy-box">
           <span class="copy-text">chrome://extensions</span>
@@ -673,24 +651,19 @@
         <ol class="olist">
           <li>
             <span class="li-num">1</span>
-            <span class="li-text" data-i18n="s3L1">Click the blue <span class="ui-pill blue">Copy</span> button above.</span>
+            <span class="li-text" data-i18n="s3L1">Click <span class="ui-pill blue">Copy</span> above.</span>
           </li>
           <li>
             <span class="li-num">2</span>
-            <span class="li-text" data-i18n="s3L2">Click <kbd>+</kbd> at the top of Chrome to open a <strong>New Tab</strong>.</span>
+            <span class="li-text" data-i18n="s3L2">Open a <strong>New Tab (<kbd>+</kbd>)</strong> → press <kbd>Ctrl</kbd> + <kbd>V</kbd> → <kbd>Enter</kbd>.</span>
           </li>
           <li>
             <span class="li-num">3</span>
-            <span class="li-text" data-i18n="s3L3">Click the top address bar → press <kbd>Ctrl</kbd> + <kbd>V</kbd> → press <kbd>Enter</kbd>.</span>
-          </li>
-          <li>
-            <span class="li-num">4</span>
-            <span class="li-text" data-i18n="s3L4">Look at the <strong>top-right corner</strong> → switch <span class="ui-pill blue">Developer mode</span> <strong>ON</strong> (blue).</span>
+            <span class="li-text" data-i18n="s3L3">Switch <span class="ui-pill blue">Developer mode</span> <strong>ON</strong> (top-right corner).</span>
           </li>
         </ol>
 
-        <div class="mockup">
-          <div class="mock-label" data-i18n="s3MockLbl">Chrome Extensions page (top-right corner)</div>
+        <div class="mockup" style="padding:11px 13px;">
           <div class="chrome-bar-mock">
             <span class="chrome-title-mock">🧩 Extensions</span>
             <span class="switch-wrap">
@@ -715,47 +688,21 @@
         <ol class="olist">
           <li>
             <span class="li-num">1</span>
-            <span class="li-text" data-i18n="s4L1">Look at the <strong>top-left</strong> of the Extensions page → click <span class="ui-pill blue">Load unpacked</span>.</span>
+            <span class="li-text" data-i18n="s4L1">Click <span class="ui-pill blue">Load unpacked</span> (top-left of Extensions page).</span>
           </li>
           <li>
             <span class="li-num">2</span>
-            <span class="li-text" data-i18n="s4L2">Click <strong>Downloads</strong> on the left → click <strong>ONCE</strong> on the yellow <span class="ui-pill amber">📁 SuryaGharBatch</span> folder → click <span class="ui-pill blue">Select Folder</span>.</span>
+            <span class="li-text" data-i18n="s4L2">Go to <strong>Downloads</strong> → click the yellow <span class="ui-pill amber">📁 SuryaGharBatch</span> folder <strong>once</strong> → click <span class="ui-pill blue">Select Folder</span>.</span>
           </li>
           <li>
             <span class="li-num">3</span>
-            <span class="li-text" data-i18n="s4L3">Click the <strong>Puzzle icon (🧩)</strong> at Chrome's <strong>top-right</strong> → click the <strong>Pin (📌)</strong> next to <strong>Surya Ghar Batch</strong>.</span>
+            <span class="li-text" data-i18n="s4L3">Click <strong>🧩</strong> (top-right of Chrome) → click <strong>📌</strong> next to <strong>⚡ Surya Ghar Batch</strong>.</span>
           </li>
         </ol>
 
         <div class="guard">
           <span>⚠️</span>
-          <span data-i18n="s4Warn">Do NOT select the .zip file and do NOT open inside the folder — just click the yellow <strong>SuryaGharBatch</strong> folder once, then click <strong>Select Folder</strong>.</span>
-        </div>
-
-        <div class="mockup">
-          <div class="mock-label" data-i18n="s4MockLbl">Top-left button → Folder → Pin in toolbar</div>
-          <div class="chrome-bar-mock" style="margin-bottom:10px;">
-            <span class="chrome-title-mock">
-              <span class="corner-tag" data-i18n="topLeft">TOP LEFT</span>
-              <span class="chrome-btn-mock">Load unpacked</span>
-            </span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-amber">📁 SuryaGharBatch</span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-blue">Select Folder</span>
-          </div>
-          <div class="mock-row">
-            <span class="mock-chip">🧩</span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-amber">
-              <span class="mini-bolt">
-                <svg viewBox="0 0 128 128" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="120" height="120" rx="28" fill="#0f172a"/><circle cx="64" cy="64" r="42" fill="#f59e0b"/><path d="M70 30 L45 68 H63 L56 98 L83 60 H65 Z" fill="#0f172a"/></svg>
-              </span>
-              Surya Ghar Batch
-            </span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-green">📌 Pin</span>
-          </div>
+          <span data-i18n="s4Warn">Pick the yellow <strong>SuryaGharBatch</strong> folder (not the .zip), and don't open inside it.</span>
         </div>
 
         <div class="nav-row">
@@ -772,28 +719,17 @@
         <ol class="olist">
           <li>
             <span class="li-num">1</span>
-            <span class="li-text" data-i18n="dL1">Keep both tabs open in Chrome: <strong>EPCCB (BC Consent Status)</strong> and <strong>PM Surya Ghar (Consumer Data)</strong>.</span>
+            <span class="li-text" data-i18n="dL1">Open both tabs in Chrome: <strong>EPCCB (BC Consent Status)</strong> and <strong>PM Surya Ghar (Consumer Data)</strong>.</span>
           </li>
           <li>
             <span class="li-num">2</span>
-            <span class="li-text" data-i18n="dL2">On the <strong>PM Surya Ghar</strong> tab, click the orange <strong>⚡</strong> icon (top-right) → enter your <strong>Name</strong> → click <span class="ui-pill blue">Request Access</span> → ask <strong>Ashok</strong> to tap <strong>Approve</strong> on Telegram <em>(stays unlocked until you close Chrome)</em>.</span>
+            <span class="li-text" data-i18n="dL2">On <strong>PM Surya Ghar</strong>, click <strong>⚡</strong> (top-right) → enter your <strong>Name</strong> → <span class="ui-pill blue">Request Access</span> → ask <strong>Ashok</strong> to tap <strong>Approve</strong> on Telegram <em>(stays unlocked until Chrome closes)</em>.</span>
           </li>
           <li>
             <span class="li-num">3</span>
             <span class="li-text" data-i18n="dL3">Click <span class="ui-pill">Sync from EPCCB Tab</span> → click <span class="ui-pill green">Start Upload</span>!</span>
           </li>
         </ol>
-
-        <div class="mockup">
-          <div class="mock-label" data-i18n="dMockLbl">Daily 3-click workflow</div>
-          <div class="mock-row">
-            <span class="mock-chip">1. Open EPCCB + Surya Ghar</span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-amber">2. Click ⚡ &amp; Request Access</span>
-            <span class="mock-arrow">→</span>
-            <span class="mock-chip hl-green">3. Sync &amp; Start Upload</span>
-          </div>
-        </div>
 
         <div class="nav-row">
           <button class="btn-secondary" data-goto="1" type="button" data-i18n="dBackSetup">← Back to Setup Steps</button>
@@ -818,7 +754,6 @@
         tab4: "Add & Pin",
         back: "← Back",
         topRight: "TOP RIGHT",
-        topLeft: "TOP LEFT",
         copyBtn: "📋 Copy",
         copiedBtn: "✓ Copied!",
         alreadyInstalled: "Already installed? View Daily Use →",
@@ -828,44 +763,37 @@
         s1Kicker: "Step 1 of 4",
         s1Title: "Download the tool file",
         s1Btn: "Download SuryaGharBatch.zip",
-        s1L1: "Click the big green button above.",
-        s1L2: "Look at the <strong>top-right corner</strong> of Chrome (<strong>↓</strong> icon) and wait 2 seconds for the download to finish.",
-        s1MockLbl: "Where it saves automatically",
+        s1Hint: "Saves to your <strong>Downloads</strong> folder (takes ~2 seconds).",
         s1Next: "Downloaded! Go to Step 2 →",
 
         s2Kicker: "Step 2 of 4",
         s2Title: "Extract the folder in Downloads",
-        s2L1: "Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in Chrome → click <span class=\"ui-pill\">Show in folder</span> (opens your <strong>Downloads</strong> folder).",
+        s2L1: "Go to your <strong>Downloads</strong> folder.",
         s2L2: "<strong>Right-click</strong> on <strong>SuryaGharBatch.zip</strong> → click <span class=\"ui-pill blue\">Extract All...</span>",
-        s2L3: "Click <span class=\"ui-pill blue\">Extract</span> in the popup window. A yellow <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> folder will appear.",
-        s2Warn: "Do NOT double-click the .zip file — you must <strong>Right-click → Extract All...</strong>",
-        s2MockLbl: "What to click in Downloads",
-        s2Next: "I extracted the folder → Step 3",
+        s2L3: "Click <span class=\"ui-pill blue\">Extract</span> — a yellow <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> folder will appear.",
+        s2Warn: "Don't double-click the .zip file — <strong>Right-click only</strong>.",
+        s2Next: "Done → Step 3",
 
         s3Kicker: "Step 3 of 4",
-        s3Title: "Open Chrome Extensions & turn Developer Mode ON",
-        s3L1: "Click the blue <span class=\"ui-pill blue\">Copy</span> button above.",
-        s3L2: "Click <kbd>+</kbd> at the top of Chrome to open a <strong>New Tab</strong>.",
-        s3L3: "Click the top address bar → press <kbd>Ctrl</kbd> + <kbd>V</kbd> → press <kbd>Enter</kbd>.",
-        s3L4: "Look at the <strong>top-right corner</strong> → switch <span class=\"ui-pill blue\">Developer mode</span> <strong>ON</strong> (blue).",
-        s3MockLbl: "Chrome Extensions page (top-right corner)",
+        s3Title: "Turn Developer Mode ON in Chrome",
+        s3L1: "Click <span class=\"ui-pill blue\">Copy</span> above.",
+        s3L2: "Open a <strong>New Tab (<kbd>+</kbd>)</strong> → press <kbd>Ctrl</kbd> + <kbd>V</kbd> → <kbd>Enter</kbd>.",
+        s3L3: "Switch <span class=\"ui-pill blue\">Developer mode</span> <strong>ON</strong> (top-right corner).",
         s3Next: "Developer mode is ON → Step 4",
 
         s4Kicker: "Step 4 of 4 (Last Step!)",
         s4Title: "Load the folder & pin the ⚡ icon",
-        s4L1: "Look at the <strong>top-left</strong> of the Extensions page → click <span class=\"ui-pill blue\">Load unpacked</span>.",
-        s4L2: "Click <strong>Downloads</strong> on the left → click <strong>ONCE</strong> on the yellow <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> folder → click <span class=\"ui-pill blue\">Select Folder</span>.",
-        s4L3: "Click the <strong>Puzzle icon (🧩)</strong> at Chrome's <strong>top-right</strong> → click the <strong>Pin (📌)</strong> next to <strong>Surya Ghar Batch</strong>.",
-        s4Warn: "Do NOT select the .zip file and do NOT open inside the folder — just click the yellow <strong>SuryaGharBatch</strong> folder once, then click <strong>Select Folder</strong>.",
-        s4MockLbl: "Top-left button → Folder → Pin in toolbar",
+        s4L1: "Click <span class=\"ui-pill blue\">Load unpacked</span> (top-left of Extensions page).",
+        s4L2: "Go to <strong>Downloads</strong> → click the yellow <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> folder <strong>once</strong> → click <span class=\"ui-pill blue\">Select Folder</span>.",
+        s4L3: "Click <strong>🧩</strong> (top-right of Chrome) → click <strong>📌</strong> next to <strong>⚡ Surya Ghar Batch</strong>.",
+        s4Warn: "Pick the yellow <strong>SuryaGharBatch</strong> folder (not the .zip), and don't open inside it.",
         s4Next: "✓ Setup Done! How to Use Daily →",
 
         dKicker: "All Set · Daily Use",
         dTitle: "How to use Surya Ghar Batch every day",
-        dL1: "Keep both tabs open in Chrome: <strong>EPCCB (BC Consent Status)</strong> and <strong>PM Surya Ghar (Consumer Data)</strong>.",
-        dL2: "On the <strong>PM Surya Ghar</strong> tab, click the orange <strong>⚡</strong> icon (top-right) → enter your <strong>Name</strong> → click <span class=\"ui-pill blue\">Request Access</span> → ask <strong>Ashok</strong> to tap <strong>Approve</strong> on Telegram <em>(stays unlocked until you close Chrome)</em>.",
+        dL1: "Open both tabs in Chrome: <strong>EPCCB (BC Consent Status)</strong> and <strong>PM Surya Ghar (Consumer Data)</strong>.",
+        dL2: "On <strong>PM Surya Ghar</strong>, click <strong>⚡</strong> (top-right) → enter your <strong>Name</strong> → <span class=\"ui-pill blue\">Request Access</span> → ask <strong>Ashok</strong> to tap <strong>Approve</strong> on Telegram <em>(stays unlocked until Chrome closes)</em>.",
         dL3: "Click <span class=\"ui-pill\">Sync from EPCCB Tab</span> → click <span class=\"ui-pill green\">Start Upload</span>!",
-        dMockLbl: "Daily 3-click workflow",
         dBackSetup: "← Back to Setup Steps"
       },
       te: {
@@ -876,7 +804,6 @@
         tab4: "యాడ్ & పిన్",
         back: "← వెనక్కి",
         topRight: "కుడివైపు పైన",
-        topLeft: "ఎడమవైపు పైన",
         copyBtn: "📋 కాపీ (Copy)",
         copiedBtn: "✓ కాపీ అయింది!",
         alreadyInstalled: "ఇప్పటికే ఇన్‌స్టాల్ చేశారా? రోజూ వాడే విధానం →",
@@ -886,44 +813,37 @@
         s1Kicker: "స్టెప్ 1 / 4",
         s1Title: "టూల్ ఫైల్‌ను డౌన్‌లోడ్ చేయండి",
         s1Btn: "SuryaGharBatch.zip డౌన్‌లోడ్ చేయండి",
-        s1L1: "పైన ఉన్న పెద్ద ఆకుపచ్చ బటన్ నొక్కండి.",
-        s1L2: "Chrome <strong>కుడివైపు పైన</strong> ఉన్న <strong>↓</strong> గుర్తు దగ్గర డౌన్‌లోడ్ పూర్తయ్యే వరకు 2 సెకన్లు ఆగండి.",
-        s1MockLbl: "ఫైల్ ఎక్కడ సేవ్ అవుతుంది",
+        s1Hint: "మీ <strong>Downloads</strong> ఫోల్డర్‌లో సేవ్ అవుతుంది (~2 సెకన్లు).",
         s1Next: "డౌన్‌లోడ్ అయింది! స్టెప్ 2 కి వెళ్ళండి →",
 
         s2Kicker: "స్టెప్ 2 / 4",
         s2Title: "Downloads లో ఫైల్ Extract చేయండి",
-        s2L1: "Chrome లో <kbd>Ctrl</kbd> + <kbd>J</kbd> నొక్కండి → <span class=\"ui-pill\">Show in folder</span> క్లిక్ చేయండి (ఇది మీ <strong>Downloads</strong> ఫోల్డర్‌ను తెరుస్తుంది).",
+        s2L1: "మీ <strong>Downloads</strong> ఫోల్డర్‌కు వెళ్ళండి.",
         s2L2: "<strong>SuryaGharBatch.zip</strong> పై <strong>Right-click</strong> చేసి → <span class=\"ui-pill blue\">Extract All...</span> క్లిక్ చేయండి.",
-        s2L3: "వచ్చిన బాక్స్‌లో <span class=\"ui-pill blue\">Extract</span> బటన్ నొక్కండి. పసుపు రంగు <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> ఫోల్డర్ తయారవుతుంది.",
-        s2Warn: "జాగ్రత్త: .zip ఫైల్‌ను డబుల్-క్లిక్ చేయవద్దు — తప్పకుండా <strong>Right-click → Extract All...</strong> మాత్రమే చేయండి.",
-        s2MockLbl: "Downloads లో ఇలా క్లిక్ చేయండి",
-        s2Next: "ఫోల్డర్ Extract చేశాను → స్టెప్ 3",
+        s2L3: "<span class=\"ui-pill blue\">Extract</span> నొక్కండి — పసుపు రంగు <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> ఫోల్డర్ వస్తుంది.",
+        s2Warn: ".zip ఫైల్‌ను డబుల్-క్లిక్ చేయవద్దు — <strong>Right-click మాత్రమే</strong> చేయండి.",
+        s2Next: "అయింది → స్టెప్ 3",
 
         s3Kicker: "స్టెప్ 3 / 4",
-        s3Title: "Chrome Extensions తెరిచి Developer Mode ఆన్ చేయండి",
-        s3L1: "పైన ఉన్న నీలం <span class=\"ui-pill blue\">కాపీ (Copy)</span> బటన్ నొక్కండి.",
-        s3L2: "Chrome పైన <kbd>+</kbd> నొక్కి కొత్త ట్యాబ్ (<strong>New Tab</strong>) తెరవండి.",
-        s3L3: "పైన అడ్రస్ బార్‌లో క్లిక్ చేసి → <kbd>Ctrl</kbd> + <kbd>V</kbd> నొక్కి → <kbd>Enter</kbd> కొట్టండి.",
-        s3L4: "<strong>కుడివైపు పైన</strong> ఉన్న <span class=\"ui-pill blue\">Developer mode</span> స్విచ్‌ను <strong>ON</strong> (నీలం రంగు) చేయండి.",
-        s3MockLbl: "Chrome Extensions పేజీ (కుడివైపు పైన)",
+        s3Title: "Chrome లో Developer Mode ఆన్ చేయండి",
+        s3L1: "పైన ఉన్న <span class=\"ui-pill blue\">కాపీ (Copy)</span> బటన్ నొక్కండి.",
+        s3L2: "కొత్త ట్యాబ్ (<strong><kbd>+</kbd></strong>) తెరిచి → <kbd>Ctrl</kbd> + <kbd>V</kbd> నొక్కి → <kbd>Enter</kbd> కొట్టండి.",
+        s3L3: "కుడివైపు పైన <span class=\"ui-pill blue\">Developer mode</span> <strong>ON</strong> చేయండి.",
         s3Next: "Developer mode ఆన్ చేశాను → స్టెప్ 4",
 
         s4Kicker: "స్టెప్ 4 / 4 (చివరి స్టెప్!)",
         s4Title: "ఫోల్డర్ లోడ్ చేసి ⚡ ఐకాన్ పిన్ చేయండి",
-        s4L1: "Extensions పేజీలో <strong>ఎడమవైపు పైన</strong> ఉన్న <span class=\"ui-pill blue\">Load unpacked</span> బటన్ నొక్కండి.",
-        s4L2: "ఎడమవైపు <strong>Downloads</strong> క్లిక్ చేసి → పసుపు రంగు <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> ఫోల్డర్‌పై <strong>ఒక్కసారి</strong> క్లిక్ చేయండి → కింద <span class=\"ui-pill blue\">Select Folder</span> నొక్కండి.",
-        s4L3: "Chrome <strong>కుడివైపు పైన</strong> ఉన్న <strong>Puzzle ఐకాన్ (🧩)</strong> నొక్కి → <strong>Surya Ghar Batch</strong> పక్కన ఉన్న <strong>Pin (📌)</strong> క్లిక్ చేయండి.",
-        s4Warn: "జాగ్రత్త: .zip ఫైల్‌ను ఎంచుకోవద్దు, ఫోల్డర్ లోపలికి వెళ్లవద్దు — పసుపు రంగు <strong>SuryaGharBatch</strong> ఫోల్డర్‌పై ఒక్కసారి క్లిక్ చేసి <strong>Select Folder</strong> నొక్కండి.",
-        s4MockLbl: "ఎడమవైపు బటన్ → ఫోల్డర్ → పిన్ చేయండి",
+        s4L1: "ఎడమవైపు పైన ఉన్న <span class=\"ui-pill blue\">Load unpacked</span> నొక్కండి.",
+        s4L2: "<strong>Downloads</strong> కు వెళ్ళి → పసుపు <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> ఫోల్డర్‌పై <strong>ఒక్కసారి</strong> క్లిక్ చేసి → <span class=\"ui-pill blue\">Select Folder</span> నొక్కండి.",
+        s4L3: "కుడివైపు పైన <strong>🧩</strong> నొక్కి → <strong>⚡ Surya Ghar Batch</strong> పక్కన <strong>📌</strong> క్లిక్ చేయండి.",
+        s4Warn: "పసుపు <strong>SuryaGharBatch</strong> ఫోల్డర్‌ను మాత్రమే ఎంచుకోండి (.zip కాదు), ఫోల్డర్ లోపలికి వెళ్ళవద్దు.",
         s4Next: "✓ సెటప్ పూర్తయింది! రోజూ వాడే విధానం →",
 
         dKicker: "అంతా సిద్ధం · రోజూ వాడే విధానం",
         dTitle: "ప్రతిరోజూ Surya Ghar Batch వాడే విధానం",
         dL1: "Chrome లో రెండు ట్యాబ్‌లు తెరిచి ఉంచండి: <strong>EPCCB (BC Consent Status)</strong> మరియు <strong>PM Surya Ghar (Consumer Data)</strong>.",
-        dL2: "<strong>PM Surya Ghar</strong> ట్యాబ్‌లో కుడివైపు పైన ఉన్న ఆరెంజ్ <strong>⚡</strong> ఐకాన్ నొక్కండి → మీ <strong>పేరు (Name)</strong> రాసి <span class=\"ui-pill blue\">Request Access</span> నొక్కండి → <strong>అశోక్</strong> గారు Telegram లో <strong>Approve</strong> నొక్కిన వెంటనే ఓపెన్ అవుతుంది <em>(Chrome మూసే వరకు పనిచేస్తుంది)</em>.",
+        dL2: "<strong>PM Surya Ghar</strong> లో కుడివైపు పైన <strong>⚡</strong> నొక్కండి → మీ <strong>పేరు (Name)</strong> రాసి <span class=\"ui-pill blue\">Request Access</span> నొక్కండి → <strong>అశోక్</strong> గారు Telegram లో <strong>Approve</strong> నొక్కిన వెంటనే ఓపెన్ అవుతుంది <em>(Chrome మూసే వరకు పనిచేస్తుంది)</em>.",
         dL3: "<span class=\"ui-pill\">Sync from EPCCB Tab</span> నొక్కి → <span class=\"ui-pill green\">Start Upload</span> క్లిక్ చేయండి!",
-        dMockLbl: "రోజూ 3 క్లిక్‌లలో పని పూర్తి",
         dBackSetup: "← ఇన్‌స్టాల్ స్టెప్పులకు వెనక్కి"
       }
     };
