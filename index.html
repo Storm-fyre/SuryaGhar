@@ -3,423 +3,1018 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Surya Ghar Batch — Install</title>
+  <title>Surya Ghar Batch — Easy Setup</title>
   <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --line: #e2e8f0;
+      --blue: #0284c7;
+      --blue-bg: #e0f2fe;
+      --green: #16a34a;
+      --green-dark: #15803d;
+      --green-bg: #dcfce7;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --amber-line: #f59e0b;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #0b0f19;
-      color: #f8fafc;
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Noto Sans Telugu", "Nirmala UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      padding: 20px 14px 36px;
+      line-height: 1.55;
     }
     .wrap {
-      max-width: 780px;
+      max-width: 660px;
       width: 100%;
     }
-    .hero {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.12);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      margin-bottom: 16px;
-    }
-    .dl-btn {
-      display: inline-flex;
+
+    /* Top Header */
+    .topbar {
+      display: flex;
       align-items: center;
-      gap: 10px;
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #052e16;
-      text-decoration: none;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.22);
+    }
+    .brand-title {
+      font-size: 20px;
       font-weight: 800;
-      font-size: 16px;
-      padding: 15px 32px;
-      border-radius: 12px;
-      border: 1px solid #4ade80;
-      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      color: var(--ink);
+      line-height: 1.15;
     }
-    .dl-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 36px rgba(34, 197, 94, 0.48);
-    }
-    .dl-sub {
-      margin-top: 9px;
+    .brand-sub {
       font-size: 12px;
-      color: #64748b;
+      color: var(--soft);
+      font-weight: 600;
     }
 
-    .grid {
+    /* Language Pill Toggle */
+    .lang-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Step Progress Bar */
+    .stepper {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 16px;
     }
-    @media (max-width: 640px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-    .step-card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 14px;
-      padding: 16px 18px;
+    .step-tab {
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 6px;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-    .step-head {
-      display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 4px;
+      font-family: inherit;
+      color: var(--soft);
+      transition: all 0.15s ease;
     }
-    .num {
-      width: 26px;
-      height: 26px;
+    .step-tab:hover { border-color: #94a3b8; }
+    .step-tab.active {
+      border-color: var(--blue);
+      background: #f0f9ff;
+      color: var(--ink);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
+    }
+    .step-tab.done {
+      border-color: #86efac;
+      background: #f0fdf4;
+      color: #166534;
+    }
+    .step-circle {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #38bdf8;
-      font-size: 13px;
+      background: #e2e8f0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-tab.active .step-circle {
+      background: var(--blue);
+      color: #ffffff;
+    }
+    .step-tab.done .step-circle {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .step-tab-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Main Wizard Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 24px 22px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-kicker {
+      display: inline-block;
+      background: var(--blue-bg);
+      color: var(--blue);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .step-kicker.done-kicker {
+      background: var(--green-bg);
+      color: #166534;
+    }
+    h1.step-heading {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    /* Micro Instruction List */
+    .olist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .olist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 15px;
+      color: #1e293b;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+    .li-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 12px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
-    .step-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
+    .li-text { flex: 1; }
 
-    /* Visual mini UI mockups */
-    .visual {
-      background: #0b1220;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 14px 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
+    kbd {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom: 2.5px solid #94a3b8;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0f172a;
+      vertical-align: baseline;
     }
-    .row {
+    .ui-pill {
+      display: inline-block;
+      background: #e2e8f0;
+      color: #0f172a;
+      border-radius: 6px;
+      padding: 1px 7px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+    .ui-pill.blue { background: #dbeafe; color: #1d4ed8; }
+    .ui-pill.amber { background: #fef3c7; color: #92400e; }
+    .ui-pill.green { background: #dcfce7; color: #166534; }
+
+    /* Visual Mockup Box */
+    .mockup {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 13px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+    .mock-label {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .mock-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       flex-wrap: wrap;
     }
-    .arrow {
-      color: #475569;
-      font-weight: 700;
-      font-size: 15px;
-    }
-    .chip {
+    .mock-arrow { color: #64748b; font-weight: 800; font-size: 16px; }
+    .mock-chip {
       background: #1e293b;
       border: 1px solid #334155;
-      color: #e2e8f0;
+      color: #f8fafc;
+      padding: 7px 11px;
       border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      white-space: nowrap;
     }
-    .chip-blue {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-    }
-    .chip-green {
-      background: rgba(34, 197, 94, 0.14);
-      border-color: rgba(34, 197, 94, 0.45);
-      color: #86efac;
-    }
-    .chip-amber {
-      background: rgba(245, 158, 11, 0.14);
-      border-color: rgba(245, 158, 11, 0.45);
-      color: #fcd34d;
-    }
+    .mock-chip.hl-blue { background: rgba(56,189,248,0.18); border-color: #38bdf8; color: #7dd3fc; }
+    .mock-chip.hl-amber { background: rgba(245,158,11,0.18); border-color: #f59e0b; color: #fde68a; }
+    .mock-chip.hl-green { background: rgba(34,197,94,0.18); border-color: #22c55e; color: #86efac; }
 
-    .copy-bar {
-      width: 100%;
-      background: #0f172a;
+    /* Chrome top-bar mock */
+    .chrome-bar-mock {
+      background: #1e293b;
       border: 1px solid #334155;
-      border-radius: 999px;
-      padding: 5px 6px 5px 12px;
+      border-radius: 10px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .chrome-title-mock {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
       gap: 8px;
     }
-    .copy-url {
+    .chrome-btn-mock {
+      background: #0f172a;
+      border: 1.5px solid #60a5fa;
+      color: #93c5fd;
+      border-radius: 999px;
+      padding: 5px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .switch-pill {
+      width: 36px;
+      height: 20px;
+      background: #2563eb;
+      border-radius: 999px;
+      position: relative;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+    }
+    .switch-pill::after {
+      content: "";
+      position: absolute;
+      right: 2.5px;
+      top: 2.5px;
+      width: 15px;
+      height: 15px;
+      background: #ffffff;
+      border-radius: 50%;
+    }
+    .corner-tag {
+      font-size: 10.5px;
+      background: #f59e0b;
+      color: #451a03;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Guardrail Alert */
+    .guard {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-line);
+      color: #78350f;
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    /* Big Primary Action Buttons */
+    .big-dl-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 16px 20px;
+      border-radius: 13px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      margin-bottom: 14px;
+    }
+    .big-dl-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.38);
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+      border: 2px solid #0284c7;
+      border-radius: 13px;
+      padding: 7px 7px 7px 15px;
+      margin-bottom: 14px;
+    }
+    .copy-text {
       font-family: Consolas, monospace;
-      font-size: 12px;
-      color: #e2e8f0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .copy-btn {
-      background: #38bdf8;
-      color: #082f49;
+      background: #0284c7;
+      color: #ffffff;
       border: none;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 11.5px;
+      border-radius: 9px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
       transition: background 0.15s ease;
     }
-    .copy-btn:hover { background: #7dd3fc; }
-    .copy-btn.copied {
-      background: #22c55e;
-      color: #052e16;
-    }
+    .copy-btn:hover { background: #0369a1; }
+    .copy-btn.copied { background: #16a34a; }
 
-    .toggle-mock {
-      display: inline-flex;
+    /* Wizard Nav Footer */
+    .nav-row {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 6px 11px;
-      font-size: 12px;
-      color: #e2e8f0;
-      font-weight: 600;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 6px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
     }
-    .switch {
-      width: 32px;
-      height: 18px;
-      background: #2563eb;
-      border-radius: 999px;
-      position: relative;
-      display: inline-block;
-    }
-    .switch::after {
-      content: "";
-      position: absolute;
-      right: 2px;
-      top: 2px;
-      width: 14px;
-      height: 14px;
-      background: #ffffff;
-      border-radius: 50%;
-    }
-
-    .chrome-btn {
-      background: #1e293b;
-      border: 1px solid #60a5fa;
-      color: #93c5fd;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
+    .btn-secondary {
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 700;
-      white-space: nowrap;
+      cursor: pointer;
     }
-    .s-icon {
+    .btn-secondary:hover { background: #e2e8f0; color: var(--ink); }
+    .btn-next {
+      flex: 1;
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-next:hover { background: #1e293b; }
+    .btn-next.green { background: #16a34a; }
+    .btn-next.green:hover { background: #15803d; }
+
+    /* Inline mini brand icon */
+    .mini-bolt {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
       width: 22px;
       height: 22px;
+      vertical-align: -5px;
       border-radius: 5px;
-      background: #475569;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 12px;
-    }
-    .kbd-row {
-      font-size: 11px;
-      color: #94a3b8;
-    }
-    kbd {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-bottom-width: 2px;
-      border-radius: 4px;
-      color: #f8fafc;
-      font-family: inherit;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 1px 5px;
+      overflow: hidden;
     }
 
-    .daily {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 14px;
-      padding: 14px 18px;
+    /* Bottom Helper Strip */
+    .footer-links {
+      margin-top: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--soft);
     }
-    .daily-label {
-      font-size: 12px;
-      font-weight: 800;
-      color: #38bdf8;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
+    .link-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
     }
-    .daily-flow {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: #e2e8f0;
+    .link-btn:hover { background: #f0f9ff; border-color: var(--blue); }
+    .privacy-link {
+      color: var(--soft);
+      text-decoration: none;
       font-weight: 600;
+    }
+    .privacy-link:hover { text-decoration: underline; color: var(--ink); }
+
+    @media (max-width: 520px) {
+      .card { padding: 18px 16px; }
+      h1.step-heading { font-size: 19px; }
+      .olist li { font-size: 14px; }
+      .step-tab-lbl { font-size: 10.5px; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="hero">
-      <div class="badge">PM Surya Ghar · v3.2 Extension</div>
-      <h1>⚡ Surya Ghar Batch</h1>
-      <a id="dl-btn" class="dl-btn" href="./SuryaGharBatch.zip" download="SuryaGharBatch.zip">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <polyline points="7 10 12 15 17 10"/>
-          <line x1="12" y1="15" x2="12" y2="3"/>
+    <!-- Header + Language Toggle -->
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+            <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="55%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+          <rect x="6" y="6" width="116" height="116" rx="26" fill="none" stroke="url(#sun)" stroke-width="4" opacity="0.85"/>
+          <circle cx="64" cy="64" r="40" fill="url(#sun)"/>
+          <path d="M70 30 L45 68 H63 L56 98 L83 60 H65 Z" fill="#0f172a"/>
         </svg>
-        Download SuryaGharBatch.zip
-      </a>
-      <div class="dl-sub">One-time 30-second setup · Works on Chrome &amp; Edge</div>
-    </div>
-
-    <div class="grid">
-      <!-- Step 1 -->
-      <div class="step-card">
-        <div class="step-head">
-          <span class="num">1</span>
-          <span class="step-title">Download Zip</span>
-        </div>
-        <div class="visual">
-          <div class="row">
-            <span class="chip chip-green">⬇ SuryaGharBatch.zip</span>
-          </div>
-          <div class="kbd-row">Click the green button above</div>
+        <div>
+          <div class="brand-title">Surya Ghar Batch</div>
+          <div class="brand-sub" data-i18n="brandSub">v3.3 · One-time setup (4 easy steps)</div>
         </div>
       </div>
 
-      <!-- Step 2 -->
-      <div class="step-card">
-        <div class="step-head">
-          <span class="num">2</span>
-          <span class="step-title">Extract Folder</span>
-        </div>
-        <div class="visual">
-          <div class="row">
-            <span class="chip">Right-click .zip</span>
-            <span class="arrow">→</span>
-            <span class="chip chip-blue">Extract All</span>
-            <span class="arrow">→</span>
-            <span class="chip chip-amber">📁 SuryaGharBatch</span>
-          </div>
-          <div class="kbd-row">Click <strong>Extract</strong> in the popup</div>
-        </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="lang-en" class="lang-btn active" type="button">English</button>
+        <button id="lang-te" class="lang-btn" type="button">తెలుగు</button>
       </div>
+    </header>
 
-      <!-- Step 3 -->
-      <div class="step-card">
-        <div class="step-head">
-          <span class="num">3</span>
-          <span class="step-title">Developer Mode ON</span>
-        </div>
-        <div class="visual">
-          <div class="copy-bar">
-            <span class="copy-url">chrome://extensions</span>
-            <button id="copy-ext-btn" class="copy-btn" type="button">Copy</button>
-          </div>
-          <div class="row">
-            <span class="kbd-row">New tab → <kbd>Ctrl</kbd>+<kbd>V</kbd> → <kbd>Enter</kbd></span>
-          </div>
-          <div class="toggle-mock">
-            <span>Developer mode</span>
-            <span class="switch" aria-hidden="true"></span>
-            <span style="color:#60a5fa;font-size:11px;">ON</span>
-          </div>
-        </div>
-      </div>
+    <!-- 4-Step Progress Bar -->
+    <nav class="stepper" aria-label="Setup steps">
+      <button class="step-tab active" data-step="1" type="button">
+        <span class="step-circle" data-circle="1">1</span>
+        <span class="step-tab-lbl" data-i18n="tab1">Download</span>
+      </button>
+      <button class="step-tab" data-step="2" type="button">
+        <span class="step-circle" data-circle="2">2</span>
+        <span class="step-tab-lbl" data-i18n="tab2">Unzip</span>
+      </button>
+      <button class="step-tab" data-step="3" type="button">
+        <span class="step-circle" data-circle="3">3</span>
+        <span class="step-tab-lbl" data-i18n="tab3">Chrome Setup</span>
+      </button>
+      <button class="step-tab" data-step="4" type="button">
+        <span class="step-circle" data-circle="4">4</span>
+        <span class="step-tab-lbl" data-i18n="tab4">Add &amp; Pin</span>
+      </button>
+    </nav>
 
-      <!-- Step 4 -->
-      <div class="step-card">
-        <div class="step-head">
-          <span class="num">4</span>
-          <span class="step-title">Load &amp; Pin</span>
-        </div>
-        <div class="visual">
-          <div class="row">
-            <span class="chrome-btn">Load unpacked</span>
-            <span class="arrow">→</span>
-            <span class="chip chip-amber">📁 SuryaGharBatch</span>
-          </div>
-          <div class="row">
-            <span class="kbd-row">Pin</span>
-            <span class="s-icon">S</span>
-            <span class="kbd-row">from Chrome's puzzle icon (🧩)</span>
-          </div>
-        </div>
-      </div>
-    </div>
+    <!-- Main Wizard Card -->
+    <main class="card">
+      <!-- STEP 1: DOWNLOAD -->
+      <section class="panel active" id="panel-1">
+        <span class="step-kicker" data-i18n="s1Kicker">Step 1 of 4</span>
+        <h1 class="step-heading" data-i18n="s1Title">Download the tool file</h1>
 
-    <div class="daily">
-      <span class="daily-label">Daily Use</span>
-      <div class="daily-flow">
-        <span class="chip">1. Open EPCCB + Surya Ghar</span>
-        <span class="arrow">→</span>
-        <span class="chip">2. Tap <span class="s-icon" style="width:18px;height:18px;font-size:10.5px;">S</span></span>
-        <span class="arrow">→</span>
-        <span class="chip chip-green">3. Sync &amp; Start Upload</span>
-      </div>
-    </div>
+        <a id="dl-btn" class="big-dl-btn" href="./SuryaGharBatch.zip" download="SuryaGharBatch.zip">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-i18n="s1Btn">Download SuryaGharBatch.zip</span>
+        </a>
+
+        <ol class="olist">
+          <li>
+            <span class="li-num">1</span>
+            <span class="li-text" data-i18n="s1L1">Click the big green button above.</span>
+          </li>
+          <li>
+            <span class="li-num">2</span>
+            <span class="li-text" data-i18n="s1L2">Look at the <strong>top-right corner</strong> of Chrome (<strong>↓</strong> icon) and wait 2 seconds for the download to finish.</span>
+          </li>
+        </ol>
+
+        <div class="mockup">
+          <div class="mock-label" data-i18n="s1MockLbl">Where it saves automatically</div>
+          <div class="mock-row">
+            <span class="mock-chip hl-green">↓ Downloads</span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip">📦 SuryaGharBatch.zip</span>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn-next" data-goto="2" type="button" data-i18n="s1Next">Downloaded! Go to Step 2 →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: UNZIP -->
+      <section class="panel" id="panel-2">
+        <span class="step-kicker" data-i18n="s2Kicker">Step 2 of 4</span>
+        <h1 class="step-heading" data-i18n="s2Title">Extract the folder in Downloads</h1>
+
+        <ol class="olist">
+          <li>
+            <span class="li-num">1</span>
+            <span class="li-text" data-i18n="s2L1">Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in Chrome → click <span class="ui-pill">Show in folder</span> (this opens your <strong>Downloads</strong> folder).</span>
+          </li>
+          <li>
+            <span class="li-num">2</span>
+            <span class="li-text" data-i18n="s2L2"><strong>Right-click</strong> on <strong>SuryaGharBatch.zip</strong> → click <span class="ui-pill blue">Extract All...</span></span>
+          </li>
+          <li>
+            <span class="li-num">3</span>
+            <span class="li-text" data-i18n="s2L3">Click <span class="ui-pill blue">Extract</span> in the popup window. A yellow <span class="ui-pill amber">📁 SuryaGharBatch</span> folder will appear.</span>
+          </li>
+        </ol>
+
+        <div class="guard">
+          <span>⚠️</span>
+          <span data-i18n="s2Warn">Do NOT double-click the .zip file — you must <strong>Right-click → Extract All...</strong></span>
+        </div>
+
+        <div class="mockup">
+          <div class="mock-label" data-i18n="s2MockLbl">What to click in Downloads</div>
+          <div class="mock-row">
+            <span class="mock-chip">Right-click .zip</span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-blue">Extract All...</span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-amber">📁 SuryaGharBatch</span>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn-secondary" data-goto="1" type="button" data-i18n="back">← Back</button>
+          <button class="btn-next" data-goto="3" type="button" data-i18n="s2Next">I extracted the folder → Step 3</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: CHROME EXTENSIONS + DEVELOPER MODE -->
+      <section class="panel" id="panel-3">
+        <span class="step-kicker" data-i18n="s3Kicker">Step 3 of 4</span>
+        <h1 class="step-heading" data-i18n="s3Title">Open Chrome Extensions &amp; turn Developer Mode ON</h1>
+
+        <div class="copy-box">
+          <span class="copy-text">chrome://extensions</span>
+          <button id="copy-ext-btn" class="copy-btn" type="button" data-i18n="copyBtn">📋 Copy</button>
+        </div>
+
+        <ol class="olist">
+          <li>
+            <span class="li-num">1</span>
+            <span class="li-text" data-i18n="s3L1">Click the blue <span class="ui-pill blue">Copy</span> button above.</span>
+          </li>
+          <li>
+            <span class="li-num">2</span>
+            <span class="li-text" data-i18n="s3L2">Click <kbd>+</kbd> at the top of Chrome to open a <strong>New Tab</strong>.</span>
+          </li>
+          <li>
+            <span class="li-num">3</span>
+            <span class="li-text" data-i18n="s3L3">Click the top address bar → press <kbd>Ctrl</kbd> + <kbd>V</kbd> → press <kbd>Enter</kbd>.</span>
+          </li>
+          <li>
+            <span class="li-num">4</span>
+            <span class="li-text" data-i18n="s3L4">Look at the <strong>top-right corner</strong> → switch <span class="ui-pill blue">Developer mode</span> <strong>ON</strong> (blue).</span>
+          </li>
+        </ol>
+
+        <div class="mockup">
+          <div class="mock-label" data-i18n="s3MockLbl">Chrome Extensions page (top-right corner)</div>
+          <div class="chrome-bar-mock">
+            <span class="chrome-title-mock">🧩 Extensions</span>
+            <span class="switch-wrap">
+              <span class="corner-tag" data-i18n="topRight">TOP RIGHT</span>
+              <span>Developer mode</span>
+              <span class="switch-pill" aria-hidden="true"></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn-secondary" data-goto="2" type="button" data-i18n="back">← Back</button>
+          <button class="btn-next" data-goto="4" type="button" data-i18n="s3Next">Developer mode is ON → Step 4</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: LOAD UNPACKED + PIN -->
+      <section class="panel" id="panel-4">
+        <span class="step-kicker" data-i18n="s4Kicker">Step 4 of 4 (Last Step!)</span>
+        <h1 class="step-heading" data-i18n="s4Title">Load the folder &amp; pin the ⚡ icon</h1>
+
+        <ol class="olist">
+          <li>
+            <span class="li-num">1</span>
+            <span class="li-text" data-i18n="s4L1">Look at the <strong>top-left</strong> of the Extensions page → click <span class="ui-pill blue">Load unpacked</span>.</span>
+          </li>
+          <li>
+            <span class="li-num">2</span>
+            <span class="li-text" data-i18n="s4L2">Click <strong>Downloads</strong> on the left → click <strong>ONCE</strong> on the yellow <span class="ui-pill amber">📁 SuryaGharBatch</span> folder → click <span class="ui-pill blue">Select Folder</span>.</span>
+          </li>
+          <li>
+            <span class="li-num">3</span>
+            <span class="li-text" data-i18n="s4L3">Click the <strong>Puzzle icon (🧩)</strong> at Chrome's <strong>top-right</strong> → click the <strong>Pin (📌)</strong> next to <strong>Surya Ghar Batch</strong>.</span>
+          </li>
+        </ol>
+
+        <div class="guard">
+          <span>⚠️</span>
+          <span data-i18n="s4Warn">Do NOT select the .zip file and do NOT open inside the folder — just click the yellow <strong>SuryaGharBatch</strong> folder once, then click <strong>Select Folder</strong>.</span>
+        </div>
+
+        <div class="mockup">
+          <div class="mock-label" data-i18n="s4MockLbl">Top-left button → Folder → Pin in toolbar</div>
+          <div class="chrome-bar-mock" style="margin-bottom:10px;">
+            <span class="chrome-title-mock">
+              <span class="corner-tag" data-i18n="topLeft">TOP LEFT</span>
+              <span class="chrome-btn-mock">Load unpacked</span>
+            </span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-amber">📁 SuryaGharBatch</span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-blue">Select Folder</span>
+          </div>
+          <div class="mock-row">
+            <span class="mock-chip">🧩</span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-amber">
+              <span class="mini-bolt">
+                <svg viewBox="0 0 128 128" width="22" height="22" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="4" width="120" height="120" rx="28" fill="#0f172a"/><circle cx="64" cy="64" r="42" fill="#f59e0b"/><path d="M70 30 L45 68 H63 L56 98 L83 60 H65 Z" fill="#0f172a"/></svg>
+              </span>
+              Surya Ghar Batch
+            </span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-green">📌 Pin</span>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn-secondary" data-goto="3" type="button" data-i18n="back">← Back</button>
+          <button class="btn-next green" data-goto="5" type="button" data-i18n="s4Next">✓ Setup Done! How to Use Daily →</button>
+        </div>
+      </section>
+
+      <!-- STEP 5: DAILY USE -->
+      <section class="panel" id="panel-5">
+        <span class="step-kicker done-kicker" data-i18n="dKicker">All Set · Daily Use</span>
+        <h1 class="step-heading" data-i18n="dTitle">How to use Surya Ghar Batch every day</h1>
+
+        <ol class="olist">
+          <li>
+            <span class="li-num">1</span>
+            <span class="li-text" data-i18n="dL1">Keep both tabs open in Chrome: <strong>EPCCB (BC Consent Status)</strong> and <strong>PM Surya Ghar (Consumer Data)</strong>.</span>
+          </li>
+          <li>
+            <span class="li-num">2</span>
+            <span class="li-text" data-i18n="dL2">On the <strong>PM Surya Ghar</strong> tab, click the orange <strong>⚡</strong> icon (top-right) → enter your <strong>Name</strong> → click <span class="ui-pill blue">Request Access</span> → ask <strong>Ashok</strong> to tap <strong>Approve</strong> on Telegram <em>(stays unlocked until you close Chrome)</em>.</span>
+          </li>
+          <li>
+            <span class="li-num">3</span>
+            <span class="li-text" data-i18n="dL3">Click <span class="ui-pill">Sync from EPCCB Tab</span> → click <span class="ui-pill green">Start Upload</span>!</span>
+          </li>
+        </ol>
+
+        <div class="mockup">
+          <div class="mock-label" data-i18n="dMockLbl">Daily 3-click workflow</div>
+          <div class="mock-row">
+            <span class="mock-chip">1. Open EPCCB + Surya Ghar</span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-amber">2. Click ⚡ &amp; Request Access</span>
+            <span class="mock-arrow">→</span>
+            <span class="mock-chip hl-green">3. Sync &amp; Start Upload</span>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn-secondary" data-goto="1" type="button" data-i18n="dBackSetup">← Back to Setup Steps</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Helper Links -->
+    <footer class="footer-links">
+      <button id="daily-shortcut-btn" class="link-btn" type="button" data-i18n="alreadyInstalled">Already installed? View Daily Use →</button>
+      <a class="privacy-link" href="./privacy.html" data-i18n="privacy">Privacy Policy</a>
+    </footer>
   </div>
 
   <script>
-    const copyBtn = document.getElementById("copy-ext-btn");
+    const I18N = {
+      en: {
+        brandSub: "v3.3 · One-time setup (4 easy steps)",
+        tab1: "Download",
+        tab2: "Unzip",
+        tab3: "Chrome Setup",
+        tab4: "Add & Pin",
+        back: "← Back",
+        topRight: "TOP RIGHT",
+        topLeft: "TOP LEFT",
+        copyBtn: "📋 Copy",
+        copiedBtn: "✓ Copied!",
+        alreadyInstalled: "Already installed? View Daily Use →",
+        backToInstall: "← Show Install Steps",
+        privacy: "Privacy Policy",
+
+        s1Kicker: "Step 1 of 4",
+        s1Title: "Download the tool file",
+        s1Btn: "Download SuryaGharBatch.zip",
+        s1L1: "Click the big green button above.",
+        s1L2: "Look at the <strong>top-right corner</strong> of Chrome (<strong>↓</strong> icon) and wait 2 seconds for the download to finish.",
+        s1MockLbl: "Where it saves automatically",
+        s1Next: "Downloaded! Go to Step 2 →",
+
+        s2Kicker: "Step 2 of 4",
+        s2Title: "Extract the folder in Downloads",
+        s2L1: "Press <kbd>Ctrl</kbd> + <kbd>J</kbd> in Chrome → click <span class=\"ui-pill\">Show in folder</span> (opens your <strong>Downloads</strong> folder).",
+        s2L2: "<strong>Right-click</strong> on <strong>SuryaGharBatch.zip</strong> → click <span class=\"ui-pill blue\">Extract All...</span>",
+        s2L3: "Click <span class=\"ui-pill blue\">Extract</span> in the popup window. A yellow <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> folder will appear.",
+        s2Warn: "Do NOT double-click the .zip file — you must <strong>Right-click → Extract All...</strong>",
+        s2MockLbl: "What to click in Downloads",
+        s2Next: "I extracted the folder → Step 3",
+
+        s3Kicker: "Step 3 of 4",
+        s3Title: "Open Chrome Extensions & turn Developer Mode ON",
+        s3L1: "Click the blue <span class=\"ui-pill blue\">Copy</span> button above.",
+        s3L2: "Click <kbd>+</kbd> at the top of Chrome to open a <strong>New Tab</strong>.",
+        s3L3: "Click the top address bar → press <kbd>Ctrl</kbd> + <kbd>V</kbd> → press <kbd>Enter</kbd>.",
+        s3L4: "Look at the <strong>top-right corner</strong> → switch <span class=\"ui-pill blue\">Developer mode</span> <strong>ON</strong> (blue).",
+        s3MockLbl: "Chrome Extensions page (top-right corner)",
+        s3Next: "Developer mode is ON → Step 4",
+
+        s4Kicker: "Step 4 of 4 (Last Step!)",
+        s4Title: "Load the folder & pin the ⚡ icon",
+        s4L1: "Look at the <strong>top-left</strong> of the Extensions page → click <span class=\"ui-pill blue\">Load unpacked</span>.",
+        s4L2: "Click <strong>Downloads</strong> on the left → click <strong>ONCE</strong> on the yellow <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> folder → click <span class=\"ui-pill blue\">Select Folder</span>.",
+        s4L3: "Click the <strong>Puzzle icon (🧩)</strong> at Chrome's <strong>top-right</strong> → click the <strong>Pin (📌)</strong> next to <strong>Surya Ghar Batch</strong>.",
+        s4Warn: "Do NOT select the .zip file and do NOT open inside the folder — just click the yellow <strong>SuryaGharBatch</strong> folder once, then click <strong>Select Folder</strong>.",
+        s4MockLbl: "Top-left button → Folder → Pin in toolbar",
+        s4Next: "✓ Setup Done! How to Use Daily →",
+
+        dKicker: "All Set · Daily Use",
+        dTitle: "How to use Surya Ghar Batch every day",
+        dL1: "Keep both tabs open in Chrome: <strong>EPCCB (BC Consent Status)</strong> and <strong>PM Surya Ghar (Consumer Data)</strong>.",
+        dL2: "On the <strong>PM Surya Ghar</strong> tab, click the orange <strong>⚡</strong> icon (top-right) → enter your <strong>Name</strong> → click <span class=\"ui-pill blue\">Request Access</span> → ask <strong>Ashok</strong> to tap <strong>Approve</strong> on Telegram <em>(stays unlocked until you close Chrome)</em>.",
+        dL3: "Click <span class=\"ui-pill\">Sync from EPCCB Tab</span> → click <span class=\"ui-pill green\">Start Upload</span>!",
+        dMockLbl: "Daily 3-click workflow",
+        dBackSetup: "← Back to Setup Steps"
+      },
+      te: {
+        brandSub: "v3.3 · ఒకసారి మాత్రమే సెటప్ (4 సులభమైన స్టెప్పులు)",
+        tab1: "డౌన్‌లోడ్",
+        tab2: "Unzip",
+        tab3: "Chrome సెటప్",
+        tab4: "యాడ్ & పిన్",
+        back: "← వెనక్కి",
+        topRight: "కుడివైపు పైన",
+        topLeft: "ఎడమవైపు పైన",
+        copyBtn: "📋 కాపీ (Copy)",
+        copiedBtn: "✓ కాపీ అయింది!",
+        alreadyInstalled: "ఇప్పటికే ఇన్‌స్టాల్ చేశారా? రోజూ వాడే విధానం →",
+        backToInstall: "← ఇన్‌స్టాల్ స్టెప్పులు చూడండి",
+        privacy: "ప్రైవసీ పాలసీ",
+
+        s1Kicker: "స్టెప్ 1 / 4",
+        s1Title: "టూల్ ఫైల్‌ను డౌన్‌లోడ్ చేయండి",
+        s1Btn: "SuryaGharBatch.zip డౌన్‌లోడ్ చేయండి",
+        s1L1: "పైన ఉన్న పెద్ద ఆకుపచ్చ బటన్ నొక్కండి.",
+        s1L2: "Chrome <strong>కుడివైపు పైన</strong> ఉన్న <strong>↓</strong> గుర్తు దగ్గర డౌన్‌లోడ్ పూర్తయ్యే వరకు 2 సెకన్లు ఆగండి.",
+        s1MockLbl: "ఫైల్ ఎక్కడ సేవ్ అవుతుంది",
+        s1Next: "డౌన్‌లోడ్ అయింది! స్టెప్ 2 కి వెళ్ళండి →",
+
+        s2Kicker: "స్టెప్ 2 / 4",
+        s2Title: "Downloads లో ఫైల్ Extract చేయండి",
+        s2L1: "Chrome లో <kbd>Ctrl</kbd> + <kbd>J</kbd> నొక్కండి → <span class=\"ui-pill\">Show in folder</span> క్లిక్ చేయండి (ఇది మీ <strong>Downloads</strong> ఫోల్డర్‌ను తెరుస్తుంది).",
+        s2L2: "<strong>SuryaGharBatch.zip</strong> పై <strong>Right-click</strong> చేసి → <span class=\"ui-pill blue\">Extract All...</span> క్లిక్ చేయండి.",
+        s2L3: "వచ్చిన బాక్స్‌లో <span class=\"ui-pill blue\">Extract</span> బటన్ నొక్కండి. పసుపు రంగు <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> ఫోల్డర్ తయారవుతుంది.",
+        s2Warn: "జాగ్రత్త: .zip ఫైల్‌ను డబుల్-క్లిక్ చేయవద్దు — తప్పకుండా <strong>Right-click → Extract All...</strong> మాత్రమే చేయండి.",
+        s2MockLbl: "Downloads లో ఇలా క్లిక్ చేయండి",
+        s2Next: "ఫోల్డర్ Extract చేశాను → స్టెప్ 3",
+
+        s3Kicker: "స్టెప్ 3 / 4",
+        s3Title: "Chrome Extensions తెరిచి Developer Mode ఆన్ చేయండి",
+        s3L1: "పైన ఉన్న నీలం <span class=\"ui-pill blue\">కాపీ (Copy)</span> బటన్ నొక్కండి.",
+        s3L2: "Chrome పైన <kbd>+</kbd> నొక్కి కొత్త ట్యాబ్ (<strong>New Tab</strong>) తెరవండి.",
+        s3L3: "పైన అడ్రస్ బార్‌లో క్లిక్ చేసి → <kbd>Ctrl</kbd> + <kbd>V</kbd> నొక్కి → <kbd>Enter</kbd> కొట్టండి.",
+        s3L4: "<strong>కుడివైపు పైన</strong> ఉన్న <span class=\"ui-pill blue\">Developer mode</span> స్విచ్‌ను <strong>ON</strong> (నీలం రంగు) చేయండి.",
+        s3MockLbl: "Chrome Extensions పేజీ (కుడివైపు పైన)",
+        s3Next: "Developer mode ఆన్ చేశాను → స్టెప్ 4",
+
+        s4Kicker: "స్టెప్ 4 / 4 (చివరి స్టెప్!)",
+        s4Title: "ఫోల్డర్ లోడ్ చేసి ⚡ ఐకాన్ పిన్ చేయండి",
+        s4L1: "Extensions పేజీలో <strong>ఎడమవైపు పైన</strong> ఉన్న <span class=\"ui-pill blue\">Load unpacked</span> బటన్ నొక్కండి.",
+        s4L2: "ఎడమవైపు <strong>Downloads</strong> క్లిక్ చేసి → పసుపు రంగు <span class=\"ui-pill amber\">📁 SuryaGharBatch</span> ఫోల్డర్‌పై <strong>ఒక్కసారి</strong> క్లిక్ చేయండి → కింద <span class=\"ui-pill blue\">Select Folder</span> నొక్కండి.",
+        s4L3: "Chrome <strong>కుడివైపు పైన</strong> ఉన్న <strong>Puzzle ఐకాన్ (🧩)</strong> నొక్కి → <strong>Surya Ghar Batch</strong> పక్కన ఉన్న <strong>Pin (📌)</strong> క్లిక్ చేయండి.",
+        s4Warn: "జాగ్రత్త: .zip ఫైల్‌ను ఎంచుకోవద్దు, ఫోల్డర్ లోపలికి వెళ్లవద్దు — పసుపు రంగు <strong>SuryaGharBatch</strong> ఫోల్డర్‌పై ఒక్కసారి క్లిక్ చేసి <strong>Select Folder</strong> నొక్కండి.",
+        s4MockLbl: "ఎడమవైపు బటన్ → ఫోల్డర్ → పిన్ చేయండి",
+        s4Next: "✓ సెటప్ పూర్తయింది! రోజూ వాడే విధానం →",
+
+        dKicker: "అంతా సిద్ధం · రోజూ వాడే విధానం",
+        dTitle: "ప్రతిరోజూ Surya Ghar Batch వాడే విధానం",
+        dL1: "Chrome లో రెండు ట్యాబ్‌లు తెరిచి ఉంచండి: <strong>EPCCB (BC Consent Status)</strong> మరియు <strong>PM Surya Ghar (Consumer Data)</strong>.",
+        dL2: "<strong>PM Surya Ghar</strong> ట్యాబ్‌లో కుడివైపు పైన ఉన్న ఆరెంజ్ <strong>⚡</strong> ఐకాన్ నొక్కండి → మీ <strong>పేరు (Name)</strong> రాసి <span class=\"ui-pill blue\">Request Access</span> నొక్కండి → <strong>అశోక్</strong> గారు Telegram లో <strong>Approve</strong> నొక్కిన వెంటనే ఓపెన్ అవుతుంది <em>(Chrome మూసే వరకు పనిచేస్తుంది)</em>.",
+        dL3: "<span class=\"ui-pill\">Sync from EPCCB Tab</span> నొక్కి → <span class=\"ui-pill green\">Start Upload</span> క్లిక్ చేయండి!",
+        dMockLbl: "రోజూ 3 క్లిక్‌లలో పని పూర్తి",
+        dBackSetup: "← ఇన్‌స్టాల్ స్టెప్పులకు వెనక్కి"
+      }
+    };
+
+    let currentLang = "en";
+    let currentStep = 1;
+    const completed = new Set();
     let copyTimer = null;
 
+    function applyLang(lang) {
+      currentLang = lang === "te" ? "te" : "en";
+      document.documentElement.lang = currentLang;
+      document.getElementById("lang-en").classList.toggle("active", currentLang === "en");
+      document.getElementById("lang-te").classList.toggle("active", currentLang === "te");
+      const dict = I18N[currentLang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      updateDailyShortcutLabel();
+      try { localStorage.setItem("sgb_setup_lang", currentLang); } catch (_) {}
+    }
+
+    function updateDailyShortcutLabel() {
+      const btn = document.getElementById("daily-shortcut-btn");
+      const dict = I18N[currentLang];
+      btn.textContent = currentStep === 5 ? dict.backToInstall : dict.alreadyInstalled;
+    }
+
+    function goToStep(stepNum) {
+      if (stepNum > currentStep && currentStep <= 4) {
+        completed.add(currentStep);
+      }
+      if (stepNum === 5) {
+        for (let i = 1; i <= 4; i++) completed.add(i);
+      }
+      currentStep = stepNum;
+
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      const targetPanel = document.getElementById("panel-" + stepNum);
+      if (targetPanel) targetPanel.classList.add("active");
+
+      document.querySelectorAll(".step-tab").forEach((tab) => {
+        const s = Number(tab.getAttribute("data-step"));
+        const circle = tab.querySelector("[data-circle]");
+        tab.classList.toggle("active", s === stepNum);
+        const isDone = completed.has(s) && s !== stepNum;
+        tab.classList.toggle("done", isDone);
+        circle.textContent = isDone ? "✓" : String(s);
+      });
+
+      updateDailyShortcutLabel();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Wire language buttons
+    document.getElementById("lang-en").addEventListener("click", () => applyLang("en"));
+    document.getElementById("lang-te").addEventListener("click", () => applyLang("te"));
+
+    // Wire stepper tabs & nav buttons
+    document.querySelectorAll(".step-tab").forEach((tab) => {
+      tab.addEventListener("click", () => goToStep(Number(tab.getAttribute("data-step"))));
+    });
+    document.querySelectorAll("[data-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => goToStep(Number(btn.getAttribute("data-goto"))));
+    });
+    document.getElementById("daily-shortcut-btn").addEventListener("click", () => {
+      goToStep(currentStep === 5 ? 1 : 5);
+    });
+
+    // Auto-advance from Step 1 -> Step 2 shortly after clicking Download
+    document.getElementById("dl-btn").addEventListener("click", () => {
+      completed.add(1);
+      setTimeout(() => {
+        if (currentStep === 1) goToStep(2);
+      }, 1800);
+    });
+
+    // Copy chrome://extensions
+    const copyBtn = document.getElementById("copy-ext-btn");
     copyBtn.addEventListener("click", () => {
       const target = "chrome://extensions";
       const markCopied = () => {
-        copyBtn.textContent = "✓ Copied";
+        copyBtn.textContent = I18N[currentLang].copiedBtn;
         copyBtn.classList.add("copied");
         clearTimeout(copyTimer);
         copyTimer = setTimeout(() => {
-          copyBtn.textContent = "Copy";
+          copyBtn.textContent = I18N[currentLang].copyBtn;
           copyBtn.classList.remove("copied");
         }, 2500);
       };
-
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(target).then(markCopied).catch(() => {
           fallbackCopy(target);
@@ -441,6 +1036,12 @@
       try { document.execCommand("copy"); } catch (_) {}
       ta.remove();
     }
+
+    // Restore saved language preference
+    try {
+      const saved = localStorage.getItem("sgb_setup_lang");
+      if (saved === "te") applyLang("te");
+    } catch (_) {}
   </script>
 </body>
 </html>
